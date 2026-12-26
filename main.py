@@ -1,26 +1,17 @@
 import os
 
-LINE = (
-    "Every morning I tell myself the jeans on the chair are clean enough, "
-    "then I sniff the waistband, fail my own test, and sit beside Priya "
-    "pretending I passed."
+TEXT = (
+    "Every morning I tell myself I'll reply to everyone today, "
+    "then leave my sister Lena's 'are you alive?' unread while "
+    "I carefully water the plant she gave me."
 )
 
 
 def main():
-    targets = []
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if out_dir:
-        targets.append(os.path.join(out_dir, "entry.txt"))
-    targets.append("/output/entry.txt")
-    targets.append(os.path.join("output", "entry.txt"))
-    for path in targets:
-        try:
-            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(LINE + "\n")
-        except OSError:
-            pass
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
